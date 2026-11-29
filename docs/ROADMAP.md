@@ -175,5 +175,5 @@ Then
 
 Method:
   - Use trained model to predict target device data where fold_idx != x
-  - Train a second calibration model to predict the residuals between trained model predictions and actual values. Use linear regression.
+  - Train a second calibration model to predict the residuals between trained model predictions and target device data where fold_idx != X. Use linear regression.
   - Combine both models into one regressor object

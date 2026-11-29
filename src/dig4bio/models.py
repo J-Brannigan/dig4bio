@@ -5,7 +5,7 @@ from sklearn.base import BaseEstimator, RegressorMixin, clone
 from sklearn.utils.validation import check_is_fitted
 from typing import Self
 
-class CalibratedTransferRegressor:
+class CalibratedTransferRegressor(BaseEstimator, RegressorMixin):
     """Regressor that learns from source devices and calibrates predictions for a target device.
    
     The model first trains a prediction model on source device data, then applies
