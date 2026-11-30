@@ -9,7 +9,8 @@
 - [2. Standardise Wavenumber Grids ✅](#2-standardise-wavenumber-grids-)
 - [3. Implement CV Strategy ✅](#3-implement-cv-strategy-)
 - [4. Perform Baseline Experiments ✅](#4-perform-baseline-experiments-)
-- [5. Perform Calibration Baseline Experiments 🚧](#5-perform-calibration-baseline-experiments-)
+- [5. Perform Calibration Baseline Experiments ✅](#5-perform-calibration-baseline-experiments-)
+- [6. Investigate standard spectral preprocessing methods 🚧](#6-investigate-standard-spectral-preprocessing-methods-)
 
 ## Current Priority ✅
 
@@ -22,7 +23,8 @@ General experiments
 - Combine 8-device training data ✅
 - Implement CV strategy ✅
 - Run baseline experiments ✅
-- Run calibration / transfer experiments 🚧
+- Run calibration / transfer experiments ✅
+- Investigate standard spectral preprocessing methods 🚧
 
 # 1. Clean Datasets
 This is just basic cleanup - ensuring no nulls, standarising columns shapes, removal of erroenous characters
@@ -154,9 +156,9 @@ So basically:
 | Linear Sources | Linear Regression | (NOT Target Device): NOT fold_idx | (Target Device): fold_idx |
 | Averages Sources | Analyte Averages | (NOT Target Device): NOT fold_idx | (Target Device): fold_idx |
 
-## 5. Perform Calibration Baseline Experiments 🚧
+## 5. Perform Calibration Baseline Experiments ✅
 ### Status:
-Status: In Progress
+Status: Completed
 
 ### **Description:**
 We should get an idea about how well basic calibration training procedures works. We should hopefully see a slight increase from the basic baseline experiments performed in the previous stage.
@@ -177,3 +179,34 @@ Method:
   - Use trained model to predict target device data where fold_idx != x
   - Train a second calibration model to predict the residuals between trained model predictions and target device data where fold_idx != X. Use linear regression.
   - Combine both models into one regressor object
+
+## 6. Investigate standard spectral preprocessing methods 🚧
+### Status:
+Status: In Progress
+
+### **Description:**
+We should implement and investigate the usage of common preprocessing methods to determine which perform well against our data.
+
+### **Goal:**
+Produce reusable functions to preprocess the spectral data and determine a list of methods which perform well.
+
+### **Options:**
+1) **Spike removal**
+    - Modified-Z-Score
+2) **Baseline correction**
+      - Polynomial correction
+      - Rubberband correction
+      - Asymmetric Least Squares, ALS
+      - airPLS / arPLS / improved ALS variants
+      - SNIP
+3) **Smoothing**
+      - Savitzky-Golay
+      - Moving Average 
+4) **Normalisation**
+    - Area/total intensity normalisation
+    - Standard Normal Variate, SNV
+5) **Mean Centering**
+6) **Direct Standardisation**
+
+### **Output:**
+- At least one resusable function for each preprocessing method ✅
